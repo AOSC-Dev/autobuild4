@@ -11,11 +11,6 @@ _retro_drop_manpages() {
 		tgt="$PKGDIR/usr/share/man"
 	fi
 	for dir in `find "$tgt" -mindepth 1 -maxdepth 1 -type d -printf '%P\n'` ; do
-		# Check the translations first: /usr/share/man/$LOCALE
-		if [ "${dir##man}" == "$dir" ] ; then
-			_retro_drop_manpages "$tgt"/"$dir"
-			continue
-		fi
 		if [ "${dir%%[15678]}" == "$dir" ] ; then
 			for manfile in `find "$tgt"/"$dir" -mindepth 1 -not -type d` ; do
 				abinfo "Removing $manfile ..."
