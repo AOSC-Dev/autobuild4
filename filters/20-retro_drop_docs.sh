@@ -43,8 +43,14 @@ filter_retro_drop_docs() {
 		fi
 
 		# Drop any unnecessary manual pages.
-		if [ -d "$PKGDIR"/usr/share/man ] ; then
+		if [ -d "$PKGDIR"/usr/share/man ]; then
 			_retro_drop_manpages "$PKGDIR"/usr/share/man
+		fi
+
+		# Drop any texinfo pages.
+		if [ -d "$PKGDIR"/usr/share/info ]; then
+			abinfo "Dropping texinfo pages ..."
+			rm -r "$PKGDIR"/usr/share/info
 		fi
 	else
 		abinfo "Non-Retro architectures detected, skipping retro_drop_docs ..."
